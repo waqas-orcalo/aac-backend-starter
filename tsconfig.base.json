@@ -1,0 +1,27 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared": ["libs/shared/src/index.ts"],
+      "@shared/constants": ["libs/shared/src/constants/index.ts"],
+      "@shared/dto": ["libs/shared/src/dto/index.ts"],
+      "@shared/schemas": ["libs/shared/src/schema/index.ts"],
+      "@shared/services": ["libs/shared/src/services/index.ts"],
+      "@shared/repositories": ["libs/shared/src/repositories/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

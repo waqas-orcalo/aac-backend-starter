@@ -1,0 +1,71 @@
+{
+  "name": "user-svc",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/user-svc/src",
+  "projectType": "application",
+  "tags": ["scope:user-svc", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "@nx/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/apps/user-svc",
+        "main": "apps/user-svc/src/main.ts",
+        "tsConfig": "apps/user-svc/tsconfig.app.json",
+        "webpackConfig": "apps/user-svc/webpack.config.js",
+        "assets": [],
+        "optimization": false,
+        "outputHashing": "none",
+        "sourceMap": true,
+        "extractLicenses": false,
+        "generatePackageJson": false,
+        "node": {
+          "options": ["--max-old-space-size=4096"]
+        }
+      },
+      "configurations": {
+        "development": {
+          "optimization": false,
+          "sourceMap": true
+        },
+        "production": {
+          "optimization": true,
+          "extractLicenses": true,
+          "inspect": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "user-svc:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "user-svc:build:development"
+        },
+        "production": {
+          "buildTarget": "user-svc:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": ["apps/user-svc/**/*.ts"]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "apps/user-svc/jest.config.ts"
+      }
+    }
+  }
+}

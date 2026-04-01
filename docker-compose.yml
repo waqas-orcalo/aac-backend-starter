@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # ─────────────────────────────────────────────
+  #  MongoDB (Replica Set for transaction support)
+  # ─────────────────────────────────────────────
+  mongo:
+    image: mongo:7.0
+    container_name: aac_mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: aac_db
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - aac_network
+    command: mongod --replSet rs0 --bind_ip_all
+
+  # ─────────────────────────────────────────────
+  #  RabbitMQ (Message Broker)
+  # ─────────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: aac_rabbitmq
+    restart: unless-stopped
+    ports:
+      - '5672:5672'    # AMQP port
+      - '15672:15672'  # Management UI  →  http://localhost:15672
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - aac_network
+
+# ─────────────────────────────────────────────
+#  Named Volumes
+# ─────────────────────────────────────────────
+volumes:
+  mongo_data:
+  rabbitmq_data:
+
+# ─────────────────────────────────────────────
+#  Networks
+# ─────────────────────────────────────────────
+networks:
+  aac_network:
+    driver: bridge
